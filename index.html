@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="theme-color" content="#111827" />
-<title>Rol Senin 1.3.11</title>
+<title>Rol Senin 1.3.12</title>
 <style>
 :root{
     --bg:#0b1020; --panel:#11182b; --panel2:#161f35; --text:#f6f7fb; --muted:#9aa4bc;
@@ -241,12 +241,25 @@ html{scroll-behavior:smooth;scrollbar-gutter:stable}body{background-attachment:f
 </main></div></div></div>
 <div class="tour103" id="tour103"><div class="rank" id="tourCount103">1 / 9</div><h3 id="tourTitle103">Hoş geldin</h3><p id="tourText103"></p><div class="tour103-foot"><span>Rehberi ❔ ile istediğin zaman açabilirsin.</span><button id="tourSkip103">Atla</button><button id="tourPrev103">←</button><button class="primary" id="tourNext103">İleri →</button></div></div>
 
-<div class="modal" id="startModal"><div class="modal-card"><h2>Perde açılıyor.</h2><p>Sıfırdan başla, seçmelere gir, roller kap ve oyunculuk kariyerini büyüt.</p><input id="nameInput" maxlength="18" placeholder="Oyuncu adın" /><div class="core-gender134"><p style="margin-bottom:6px"><b>⚧ Cinsiyetini seç</b> <small>Zorunlu · sonradan değiştirilemez</small></p><div class="core-gender-grid134"><button type="button" class="core-gender-btn134" data-core-gender134="male">♂ Erkek</button><button type="button" class="core-gender-btn134" data-core-gender134="female">♀ Kadın</button></div><div class="core-gender-warn134" id="coreGenderWarn134">Kariyere başlamadan önce cinsiyetini seçmelisin.</div></div><p style="margin-bottom:5px">Avatarını seç</p><div class="faces" id="faces"><button class="face sel">🎬</button><button class="face">😎</button><button class="face">✨</button><button class="face">🎭</button></div><button class="go" id="startBtn">Kariyere Başla</button></div></div>
+<div class="modal" id="startModal" role="dialog" aria-modal="true" aria-labelledby="firstSlateTitle">
+ <div class="modal-card first-slate">
+  <div class="first-slate-kicker"><span aria-hidden="true">▶</span> ROL SENİN / İLK KLAKET</div>
+  <h2 id="firstSlateTitle">Perde açılıyor.</h2>
+  <p>Profilini kur, ilk seçme sahnesine geç. Rolü almak için repliği nasıl oynayacağına sen karar verirsin.</p>
+  <label class="first-label" for="nameInput">Takma ad <small>isteğe bağlı</small></label>
+  <input id="nameInput" maxlength="18" placeholder="Oyuncu" autocomplete="off" />
+  <div class="core-gender134"><div class="first-label" id="firstGenderLabel">Karakter seçimi <small>zorunlu · sonradan değişmez</small></div>
+  <div class="core-gender-grid134" role="group" aria-labelledby="firstGenderLabel"><button type="button" class="core-gender-btn134" aria-pressed="false" data-core-gender134="male">♂ Erkek</button><button type="button" class="core-gender-btn134" aria-pressed="false" data-core-gender134="female">♀ Kadın</button></div><div class="core-gender-warn134" id="coreGenderWarn134">Kariyere başlamadan önce cinsiyetini seçmelisin.</div>
+  </div>
+  <details class="first-avatars"><summary>Avatarı değiştir <span>isteğe bağlı</span></summary><p>Avatarını seç</p><div class="faces" id="faces"><button class="face sel">🎬</button><button class="face">😎</button><button class="face">✨</button><button class="face">🎭</button></div></details>
+  <div class="first-actions"><button class="go" id="startBtn" type="button">İlk seçmeye geç</button><button id="firstExplore" type="button">Önce oyunu keşfet</button></div>
+ </div>
+</div>
 <div class="modal" id="resultModal"><div class="modal-card" style="text-align:center"><div style="font-size:54px" id="resultIcon">🎉</div><h2 id="resultTitle">Rol senin!</h2><p id="resultText"></p><button class="go" id="resultClose">Devam Et</button></div></div>
 <div class="modal" id="playerProfileModal"><div class="modal-card"><div class="profile-modal-head"><div class="avatar" id="profileModalAvatar">🎬</div><div><div class="rank">ONLINE PROFİL</div><h2 id="profileModalName">Oyuncu</h2><p id="profileModalNick" style="margin:2px 0"></p></div></div><div class="profile-modal-stats" id="profileModalStats"></div><div class="notice" id="profileModalRelation" style="margin-top:10px"></div><div class="modal-actions" id="profileModalActions"></div><button class="online-btn" id="profileModalClose" style="width:100%;margin-top:10px">Kapat</button></div></div>
 <div class="modal" id="projectModal"><div class="modal-card"><h2>🎞️ Ortak Proje</h2><p><b id="projectTarget">Oyuncu</b> ile ortak proje daveti gönder.</p><input id="projectTitleInput" maxlength="42" placeholder="Proje adı"><select class="online-select" id="projectTypeInput"><option>Dizi</option><option>Film</option><option>Reklam</option><option>Ortak Sahne</option></select><div class="modal-actions"><button class="online-btn primary" id="projectSendBtn">Daveti Gönder</button><button class="online-btn" id="projectCancelBtn">Vazgeç</button></div></div></div>
 
-<div class="modal" id="auditionModal"><div class="modal-card"><div class="rank">SEÇME SAHNESİ</div><h2 id="auditionTitle">Seçme</h2><p>Yönetmen senden kısa bir oyunculuk tercihi istiyor. Rolün tonuna uygun seçimin başarı şansını artırır.</p><div class="audition-scene"><b id="auditionLine">“Bunca zamandır benden bunu mu saklıyordun?”</b><small id="auditionHint" style="color:var(--muted)">Sahnenin tonunu oku ve performansını seç.</small></div><div class="audition-choices"><button class="audition-choice" data-performance="0">😢 İçine atarak, kırılgan oyna</button><button class="audition-choice" data-performance="1">🔥 Kontrollü öfkeyle oyna</button><button class="audition-choice" data-performance="2">😏 Soğukkanlı ve ironik oyna</button></div><button class="online-btn" id="auditionCancel" style="width:100%;margin-top:10px">Vazgeç</button></div></div>
+<div class="modal" id="auditionModal" role="dialog" aria-modal="true" aria-labelledby="auditionTitle"><div class="modal-card"><div class="rank">SEÇME SAHNESİ</div><h2 id="auditionTitle" tabindex="-1">Seçme</h2><p>Yönetmen senden kısa bir oyunculuk tercihi istiyor. Rolün tonuna uygun seçimin başarı şansını artırır.</p><div class="audition-scene"><b id="auditionLine">“Bunca zamandır benden bunu mu saklıyordun?”</b><small id="auditionHint" style="color:var(--muted)">Sahnenin tonunu oku ve performansını seç.</small></div><div class="audition-choices"><button class="audition-choice" data-performance="0">😢 İçine atarak, kırılgan oyna</button><button class="audition-choice" data-performance="1">🔥 Kontrollü öfkeyle oyna</button><button class="audition-choice" data-performance="2">😏 Soğukkanlı ve ironik oyna</button></div><button class="online-btn" id="auditionCancel" style="width:100%;margin-top:10px">Vazgeç</button></div></div>
 <div class="modal update-modal" id="updateModal"><div class="modal-card"><div class="rank">YENİ GÜNCELLEME</div><h2>ROL SENİN 1.0.3 — STABİL PLUS</h2><p>Çalışan 1.0 temeli korunarak rehber, yeni Direct, kolay gezinme ve uzun kariyer sistemleri eklendi.</p><div class="update-list"><div class="update-item"><b>🎨 6 tema</b>Spotlight, Neon, Rose, Ocean, Cinema ve Light.</div><div class="update-item"><b>🎬 Seçme mini oyunu</b>Performans tercihin rol şansını etkiliyor.</div><div class="update-item"><b>📺 Dizi sözleşmeleri</b>Bölüm, reyting, sezon ve iptal sistemi.</div><div class="update-item"><b>🧑‍💼 Menajer + uzmanlık</b>Kendi oyunculuk build’ini oluştur.</div><div class="update-item"><b>🏢 Yapım şirketi</b>Kendi film/dizini finanse et.</div><div class="update-item"><b>🌍 Global kariyer</b>Yabancı dil, seslendirme ve uluslararası işler.</div><div class="update-item"><b>🤝 Marka anlaşmaları</b>Sponsor ve kampanya gelirleri.</div><div class="update-item"><b>💬 Direct yenilendi</b>Tam ekran sohbet, konuşma listesi, okunmamış rozetleri ve hızlı mesaj akışı.</div><div class="update-item"><b>📖 Detaylı rehber</b>Rehber Merkezi + 9 adımlık hızlı tur.</div><div class="update-item"><b>↕️ Kolay gezinme</b>Tek dokunuşla yukarı/aşağı ve hızlı sayfa menüsü.</div><div class="update-item"><b>🧭 Uzun kariyer</b>Haftalık hedef, sektör bağlantısı, rakip ve etkinlik sistemi.</div><div class="update-item"><b>🌐 Online korunuyor</b>Arkadaş, proje ve ilişki sistemi aynı hesapla devam.</div></div><button class="go" id="updateClose">Güncellemeye Gir</button></div></div>
 
 <div class="toast" id="toast"></div>
@@ -579,7 +592,7 @@ function showGuideSection103(section){document.querySelectorAll('[data-guide103]
 function renderTour103(){const [page,title,text]=tourSteps103[tourIndex103];goPage103(page);document.querySelector('#tourCount103').textContent=`${tourIndex103+1} / ${tourSteps103.length}`;document.querySelector('#tourTitle103').textContent=title;document.querySelector('#tourText103').textContent=text;document.querySelector('#tourPrev103').disabled=tourIndex103===0;document.querySelector('#tourNext103').textContent=tourIndex103===tourSteps103.length-1?'Bitir ✓':'İleri →';document.querySelector('#tour103').classList.add('show')}
 function startTour103(force=false){closeGuide103();if(!force&&localStorage.getItem('rolSeninTour103')==='done')return;tourIndex103=0;renderTour103()}
 function finishTour103(){document.querySelector('#tour103').classList.remove('show');localStorage.setItem('rolSeninTour103','done')}
-document.querySelector('#guideBtn').onclick=()=>showGuide103('start');document.querySelector('#guideClose103').onclick=closeGuide103;document.querySelector('#startTour103').onclick=()=>startTour103(true);document.querySelectorAll('[data-guide103]').forEach(b=>b.onclick=()=>showGuideSection103(b.dataset.guide103));document.querySelector('#guideModal103').onclick=e=>{if(e.target.id==='guideModal103')closeGuide103()};document.querySelector('#tourPrev103').onclick=()=>{if(tourIndex103>0){tourIndex103--;renderTour103()}};document.querySelector('#tourNext103').onclick=()=>{if(tourIndex103<tourSteps103.length-1){tourIndex103++;renderTour103()}else finishTour103()};document.querySelector('#tourSkip103').onclick=finishTour103;document.querySelector('#startBtn').addEventListener('click',()=>setTimeout(()=>startTour103(false),120));
+document.querySelector('#guideBtn').onclick=()=>showGuide103('start');document.querySelector('#guideClose103').onclick=closeGuide103;document.querySelector('#startTour103').onclick=()=>startTour103(true);document.querySelectorAll('[data-guide103]').forEach(b=>b.onclick=()=>showGuideSection103(b.dataset.guide103));document.querySelector('#guideModal103').onclick=e=>{if(e.target.id==='guideModal103')closeGuide103()};document.querySelector('#tourPrev103').onclick=()=>{if(tourIndex103>0){tourIndex103--;renderTour103()}};document.querySelector('#tourNext103').onclick=()=>{if(tourIndex103<tourSteps103.length-1){tourIndex103++;renderTour103()}else finishTour103()};document.querySelector('#tourSkip103').onclick=finishTour103;// Full guide remains optional via the Guide button.
 
 // Scroll helpers
 function updateScroll103(){const max=Math.max(1,document.documentElement.scrollHeight-innerHeight),pct=Math.max(0,Math.min(100,scrollY/max*100));document.querySelector('#scrollProgressFill').style.width=pct+'%';document.querySelector('#scrollTopBtn').style.opacity=scrollY>220?'1':'.35'}
@@ -625,6 +638,7 @@ if(typeof state!=='undefined'){if(!state.uiMode)state.uiMode='modern';if(state.n
 const oldReset=document.querySelector('#resetBtn');if(oldReset){const b=document.createElement('button');b.className='settings-top-btn';b.id='settingsBtn';b.title='Ayarlar';b.innerHTML='⚙️ <span>Ayarlar</span>';oldReset.replaceWith(b)}
 if(!document.querySelector('#settingsModal'))document.body.insertAdjacentHTML('beforeend',`<div class="modal" id="settingsModal"><div class="modal-card settings-card"><div class="settings-head"><button class="settings-close" id="settingsClose">×</button><div class="rank">ROL SENİN AYARLARI</div><h2>⚙️ Ayarlar Merkezi</h2><p>Kariyerini, hesabını ve oyun görünümünü tek yerden yönet.</p></div><div class="settings-body"><section class="settings-section"><h3>✨ Görünüm</h3><p>1.1 ile yeni modern tasarım varsayılan oldu. İstersen eski 1.0.3 görünümüne anında dönebilirsin.</p><div class="setting-row"><div class="setting-row-info"><b>Arayüz stili</b><small>Oynanış değişmez; sadece görünüm değişir.</small></div><div class="setting-actions"><button class="settings-btn" id="modernUiBtn">✨ Yeni Tasarım</button><button class="settings-btn" id="classicUiBtn">↩️ Klasik Tasarım</button></div></div><div class="classic-note">💡 Eski görünümü istersen <b>Ayarlar → Görünüm → Klasik Tasarım</b>.</div></section><section class="settings-section"><h3>🎭 Kariyer Profili</h3><p>Oyuncu adını değiştirir; online @nick'in aynı kalır.</p><div class="setting-row"><div class="setting-row-info"><b>Oyuncu adını değiştir</b><small id="renameHelp"></small></div><span class="settings-price" id="renamePrice"></span></div><div class="settings-form"><input class="settings-input" id="renameInput" maxlength="18" placeholder="Yeni oyuncu adı"><button class="settings-btn primary" id="renameBtn">İsmi Değiştir</button></div><div class="setting-row core-gender-setting134"><div class="setting-row-info"><b>⚧ Cinsiyet</b><small>Eski hesaplarda bir kez seçilir; sonra değiştirilemez.</small></div><div id="settingsGender134"></div></div></section><section class="settings-section"><h3>🔐 Hesap</h3><p>Online hesap güvenliği ve oturum işlemleri.</p><div class="setting-row"><div class="setting-row-info"><b>Online hesap</b><small id="settingsAccountStatus">Çevrimdışı</small></div><button class="settings-btn" id="settingsLogoutBtn">Çıkış Yap</button></div><div id="passwordArea"><div class="password-form"><input class="settings-input" type="password" id="oldPasswordInput" maxlength="72" placeholder="Mevcut şifre"><input class="settings-input" type="password" id="newPasswordInput" maxlength="72" placeholder="Yeni şifre (6-72)"><button class="settings-btn primary" id="changePasswordBtn">Şifreyi Değiştir</button></div><small style="display:block;color:var(--muted);margin-top:8px">Şifre değişince diğer cihazlardaki oturumlar kapatılır.</small></div></section><section class="settings-section"><h3>🧨 Kariyer Yönetimi</h3><p>Sıfırlama artık burada. Online hesabın silinmez.</p><div class="setting-row"><div class="setting-row-info"><b>Oyunu sıfırla</b><small>Kariyer ilerlemesini baştan başlatır.</small></div><button class="settings-btn danger" id="settingsResetBtn">Oyunu Sıfırla</button></div></section></div></div></div>`);
 function ui(){const m=state.uiMode||'modern';document.body.classList.toggle('ui-modern',m==='modern');document.querySelector('#modernUiBtn')?.classList.toggle('active',m==='modern');document.querySelector('#classicUiBtn')?.classList.toggle('active',m==='classic')}
+window.applyUIMode=ui;
 let pendingGender134='';
 function validGender134(g){return g==='male'||g==='female'}
 function genderLabel134(g){return g==='male'?'Erkek':'Kadın'}
@@ -2005,6 +2019,10 @@ body[data-rs122-page]:not([data-rs122-page="home"]) .hero{grid-template-columns:
  }
  function startMini(perf){
    if(miniBusy||!pendingAudition)return;
+   // The first casting teaches tone choice before adding mini-game complexity.
+   if(pendingAudition.id==='ad'&&state.day===1&&!state.roles&&!Number(state.dailyProgress?.audition||0)){
+     baseResolve(perf);return;
+   }
    miniBusy=true;document.querySelector('#auditionModal')?.classList.remove('show');mini.classList.add('show');mini.setAttribute('aria-hidden','false');
    const pool=[mole,memory,timing,spotlight,sequence,reaction];
    const seed=(pendingAudition?.id||'').split('').reduce((a,c)=>a+c.charCodeAt(0),0)+state.day+Math.floor(Math.random()*999);
@@ -3532,5 +3550,83 @@ body:is(.theme-script,.theme-gala,.theme-set,.theme-matinee) :is(.rs119-opportun
 body:is(.theme-script,.theme-gala,.theme-set,.theme-matinee) :is(.rs119-opp-copy,.rs119-opp-copy b,.rs119-opp-copy span,.rs119-opp-copy small,.rs134-lock-cover b,.rs134-lock-cover span){color:var(--text)!important}
 body:is(.theme-script,.theme-gala,.theme-set,.theme-matinee) :is(.rs119-opp-icon,.rs134-lock-icon,.chip,.rs129-job-level){background:var(--panel2)!important;color:var(--text)!important;border-color:var(--line)!important;box-shadow:none!important}
 body:is(.theme-script,.theme-gala,.theme-set,.theme-matinee) .rs119-opportunity button{background:var(--accent)!important;color:var(--accentText)!important;border-color:var(--accent)!important}
-</style></body>
-</html>
+</style><style id="rs1312-first-style">
+#startModal.show{display:flex;align-items:center;justify-content:center;overflow:auto;padding:max(14px,env(safe-area-inset-top)) 12px max(14px,env(safe-area-inset-bottom))}
+#startModal .first-slate{width:min(100%,520px);max-width:520px;max-height:calc(100dvh - 28px);overflow:auto;margin:auto;text-align:left;padding:clamp(18px,4.7vw,35px);background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:0 27px 100px #000b}
+#startModal .first-slate-kicker{display:flex;align-items:center;gap:8px;color:var(--accent);font:800 .69rem/1.2 system-ui;letter-spacing:.15em;text-transform:uppercase;margin-bottom:11px}
+#startModal .first-slate-kicker span{font-size:.64rem;border:1px solid var(--line);padding:4px 5px;border-radius:4px}
+#startModal .first-slate h2{font:500 clamp(31px,8.5vw,47px)/.98 Georgia,serif;letter-spacing:-.05em;margin:0 0 12px;color:var(--text)}
+#startModal .first-slate p{font-size:.89rem;line-height:1.48;color:var(--muted);margin:0 0 15px}
+#startModal .first-label{display:flex;gap:5px 10px;justify-content:space-between;align-items:baseline;flex-wrap:wrap;font-size:.86rem;font-weight:850;margin:10px 0 6px}
+#startModal .first-label small,#startModal .first-avatars summary span{color:var(--muted);font-size:.72rem;font-weight:650}
+#startModal #nameInput{width:100%;margin:0;min-height:44px;font-size:16px}
+#startModal .core-gender134{margin:11px 0 8px;padding:0;border:0;background:transparent}
+#startModal .core-gender-btn134{min-height:44px;font-size:.83rem}
+#startModal .first-avatars{margin:12px 0;border:1px solid var(--line);border-radius:8px;padding:0 10px}
+#startModal .first-avatars summary{cursor:pointer;min-height:40px;padding:10px 0;font-size:.82rem;font-weight:750}
+#startModal .first-avatars summary span{float:right}
+#startModal .first-avatars p{font-size:.76rem;margin:5px 0}
+#startModal .first-avatars .faces{max-height:154px}
+#startModal .first-avatars .avatar-note{display:none}
+#startModal .first-actions{display:grid;grid-template-columns:1fr;gap:6px;margin-top:12px}
+#startModal .first-actions button{margin:0;min-height:44px;width:100%;font-size:.9rem}
+#startModal #firstExplore{background:transparent;color:var(--text);border:1px solid var(--line);border-radius:8px;font-weight:750}
+#startModal #firstExplore:hover{border-color:var(--accent)}
+#startModal :focus-visible,#auditionModal :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+#firstCastingCard{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px 18px;border:1px solid var(--line);background:var(--panel);padding:13px 15px;border-radius:11px;margin:12px 0}
+#firstCastingCard[hidden]{display:none!important}
+#firstCastingCard strong{display:block;color:var(--accent);font-size:.82rem;letter-spacing:.04em}
+#firstCastingCard p{margin:4px 0 0;color:var(--muted);font-size:.78rem}
+#firstCastingCard button{white-space:nowrap;min-height:42px}
+@media(max-width:440px){#startModal .first-slate p{font-size:.84rem;margin-bottom:11px}#firstCastingCard{grid-template-columns:1fr}#firstCastingCard button{width:100%}}
+
+</style>
+<script id="rs1312-first-script">
+(()=>{
+'use strict';
+const q=(sel,root=document)=>root.querySelector(sel);
+const modal=q('#startModal'),primary=q('#startBtn'),explore=q('#firstExplore'),nameInput=q('#nameInput');
+if(!modal||!primary||!explore)return;
+const version='1.3.12';
+document.title='Rol Senin '+version;
+const v=q('.vtag'),badge=q('#liveBuildBadge112');
+if(v)v.textContent=version;if(badge)badge.textContent='v'+version;
+function firstAudition(){
+ goPage103('castings');
+ const offer=jobs.find(j=>j.id==='ad'&&can(j))||jobs.find(can);
+ if(!offer){q('.page[data-page="castings"] h2')?.scrollIntoView({block:'start'});toast('Uygun bir seçme görünmüyor. Enerjini ve rol şartlarını kontrol et.');return;}
+ window.audition(offer.id);
+ q('#auditionTitle')?.focus({preventScroll:true});
+}
+const genderChoices=Array.from(modal.querySelectorAll('[data-core-gender134]'));
+genderChoices.forEach(btn=>btn.addEventListener('click',()=>genderChoices.forEach(other=>other.setAttribute('aria-pressed',String(other===btn)))));
+const createCareer=primary.onclick;
+function startCareer(destination){
+ createCareer.call(primary);
+ if(modal.classList.contains('show')){q('.core-gender-btn134',modal)?.focus();return;}
+ if(destination==='casting')firstAudition();
+ else {goPage103('home');q('.tab[data-tab="home"]')?.focus({preventScroll:true});}
+}
+primary.onclick=()=>startCareer('casting');
+explore.onclick=()=>startCareer('home');
+nameInput.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();primary.click();}});
+modal.addEventListener('keydown',e=>{
+ if(e.key!=='Tab'||!modal.classList.contains('show'))return;
+ const focusable=[...modal.querySelectorAll('button:not(:disabled), input:not(:disabled), summary')].filter(el=>el.getClientRects().length);
+ const first=focusable[0],last=focusable.at(-1);
+ if(e.shiftKey&&document.activeElement===first){e.preventDefault();last?.focus();}
+ else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first?.focus();}
+});
+const homeJobs=q('#homeJobs');
+if(homeJobs){
+ const call=document.createElement('section');call.id='firstCastingCard';call.hidden=true;
+ call.innerHTML='<div><strong>İlk rolün seni bekliyor</strong><p>Bir replik seç, sahneye nasıl gireceğine karar ver.</p></div><button type="button" class="primary">İlk seçmeyi aç</button>';
+ homeJobs.before(call);q('button',call).onclick=firstAudition;
+ const sync=()=>{call.hidden=!state.name||Number(state.roles)>0;};
+ new MutationObserver(sync).observe(homeJobs,{childList:true});
+ sync();
+}
+})();
+
+</script>
+</body></html>

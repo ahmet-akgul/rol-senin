@@ -10,13 +10,13 @@ Requires Python 3 and a modern browser. No package install or build step is need
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Open [localhost:8000](http://127.0.0.1:8000), enter a player name, pick a character, and select **Kariyere Başla**. Local progress stays in this browser.
+Open [localhost:8000](http://127.0.0.1:8000), choose a character and select **İlk seçmeye geç**. The nickname and avatar are optional. **Önce oyunu keşfet** opens the dashboard instead. In the first audition, the performance choice goes straight to the result; later auditions still use the usual mini-games. Local progress stays in this browser.
 
 ## What’s in this repository
 
-- `index.html`: standalone 1.3.11 web build with HTML, CSS and JavaScript.
+- `index.html`: standalone 1.3.12 web build with HTML, CSS and JavaScript.
 - Auditions, role offers, on-set choices, career goals and film credits.
-- Interactive season finales, first-audition tutorial and four visual themes.
+- Interactive season finales, direct first audition and optional guide and four visual themes.
 
 This portfolio build does not connect to the production backend. Login, multiplayer/social features and cloud saves are not available here. The Android release, app-signing files, deployment workflows and older web builds are not included. No live deployment is changed by this repository.
 
