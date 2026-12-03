@@ -20,4 +20,4 @@ Open [localhost:8000](http://127.0.0.1:8000), enter a player name, pick a charac
 
 This portfolio build does not connect to the production backend. Login, multiplayer/social features and cloud saves are not available here. The Android release, app-signing files, deployment workflows and older web builds are not included. No live deployment is changed by this repository.
 
-Source lineage: [the original web snapshot](https://github.com/ametrix13/monster-district-online/blob/beba571d3558658d0bfe563cccab88f5965aac01/rs136-live.html).
+Source lineage: [the original web snapshot](https://github.com/ahmet-akgul/monster-district-online/blob/beba571d3558658d0bfe563cccab88f5965aac01/rs136-live.html).
