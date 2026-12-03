@@ -14,9 +14,9 @@ Open [localhost:8000](http://127.0.0.1:8000), choose a character and select **İ
 
 ## What’s in this repository
 
-- `index.html`: standalone 1.3.12 web build with HTML, CSS and JavaScript.
+- `index.html`: standalone 1.3.13 web build with HTML, CSS and JavaScript.
 - Auditions, role offers, on-set choices, career goals and film credits.
-- Interactive season finales, direct first audition and optional guide and four visual themes.
+- Interactive season finales, direct first audition and optional guide and selectable visual themes. **35 mm** is the default for new careers; existing theme choices are retained.
 
 This portfolio build does not connect to the production backend. Login, multiplayer/social features and cloud saves are not available here. The Android release, app-signing files, deployment workflows and older web builds are not included. No live deployment is changed by this repository.
 
