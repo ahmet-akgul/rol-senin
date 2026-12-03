@@ -1,0 +1,23 @@
+# Rol Senin
+
+A Turkish-language acting-career simulation for the browser. Start with auditions, choose which roles to pursue, make decisions on set, and build a filmography over the course of a career.
+
+## Run locally
+
+Requires Python 3 and a modern browser. No package install or build step is needed.
+
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1
+```
+
+Open [localhost:8000](http://127.0.0.1:8000), enter a player name, pick a character, and select **Kariyere Başla**. Local progress stays in this browser.
+
+## What’s in this repository
+
+- `index.html`: standalone 1.3.11 web build with HTML, CSS and JavaScript.
+- Auditions, role offers, on-set choices, career goals and film credits.
+- Interactive season finales, first-audition tutorial and four visual themes.
+
+This portfolio build does not connect to the production backend. Login, multiplayer/social features and cloud saves are not available here. The Android release, app-signing files, deployment workflows and older web builds are not included. No live deployment is changed by this repository.
+
+Source lineage: [the original web snapshot](https://github.com/ametrix13/monster-district-online/blob/beba571d3558658d0bfe563cccab88f5965aac01/rs136-live.html).
