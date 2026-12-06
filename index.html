@@ -21,6 +21,11 @@
       if (html.split(before).length !== 2) { html = source; break; }
       html = html.replace(before, () => after);
     }
+    for (const [tr,en] of [['Önerilen','Recommended'],['Görünüm','Appearance'],['Filmografi','Filmography'],['Aktif','Active']]) {
+      html = html.replaceAll(".textContent.includes('"+tr+"')", ".textContent.match(/"+tr+"|"+en+"/i)");
+    }
+    const localeScript = '<script src="/locale-web.js?v=20261206">' + '<' + '/script>';
+    html = /<\/body>/i.test(html) ? html.replace(/<\/body>/i, () => localeScript + '</body>') : html + localeScript;
     document.open();
     document.write(html);
     document.close();
